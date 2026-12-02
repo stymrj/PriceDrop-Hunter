@@ -10,7 +10,7 @@ const STORES = [
     desc: 'Sweeps dozens of keywords and collections for your delivery address.', points: ['45+ keywords and collections', 'Reads your location automatically'] },
   { name: 'Amazon Now', repo: 'Amazon-Now-Deals', open: 'https://www.amazon.in/tez/browse/home', host: 'amazon.in', tag: 'ANR', hd: '#232f3e', ac: '#ff9900', on: '#111', bot: true,
     desc: 'Scans Amazon Now categories and keyword searches, with rate-limit back-off.', points: ['34 keywords and 12 categories', 'Brand ID detected for you'] },
-  { name: 'Swiggy Instamart', repo: 'Swiggy-Instamart-Deals', open: 'https://www.swiggy.com/instamart', host: 'swiggy.com', tag: 'IMS', hd: '#e8650a', ac: '#2b1d16', on: '#fff', bot: false,
+  { name: 'Swiggy Instamart', repo: 'Swiggy-Instamart-Deals', open: 'https://www.swiggy.com/instamart', host: 'swiggy.com', tag: 'IMS', hd: '#bf4f05', ac: '#2b1d16', on: '#fff', bot: false,
     desc: 'Collects deals as you browse Instamart, with an auto-scroll helper.', points: ['Captures as you browse', 'Auto-scroll to load more'] },
   { name: 'BigBasket', repo: 'BigBasket-Deals', open: 'https://www.bigbasket.com/', host: 'bigbasket.com', tag: 'BBD', hd: '#4a7c14', ac: '#ffd23f', on: '#111', bot: true,
     desc: 'Scans BigBasket categories slowly and politely to avoid blocks.', points: ['9 categories', 'Gentle, steady scanning'] },
