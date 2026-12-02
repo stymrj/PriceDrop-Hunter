@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const PAGES = 'https://satyamraj.in/';
 
 const STORES = [
-  { name: 'Flipkart Minutes', repo: 'Flipkart-Minute-Deals', open: 'https://www.flipkart.com/', host: 'flipkart.com', tag: 'FKM', hd: '#2874f0', ac: '#ffe500', on: '#111', bot: true,
+  { name: 'Flipkart Minutes', repo: 'Flipkart-Minute-Deals', open: 'https://www.flipkart.com/', host: 'flipkart.com', tag: 'FKM', hd: '#2067e3', ac: '#ffe500', on: '#111', bot: true,
     desc: 'Scans every Minutes department in seconds and ranks deals by real savings.', points: ['12 departments', 'Pincode aware'] },
   { name: 'Blinkit', repo: 'Blinkit-Deals', open: 'https://blinkit.com/', host: 'blinkit.com', tag: 'BDS', hd: '#0c831f', ac: '#f8cb46', on: '#111', bot: true,
     desc: 'Sweeps dozens of keywords and collections for your delivery address.', points: ['45+ keywords and collections', 'Reads your location automatically'] },
