@@ -40,7 +40,7 @@ check('live test: warns prices differ by pincode and to re-check before buying',
 check('hub: index.html links to compare.html', /href="compare\.html"/.test(index));
 check('hub: all 9 repo links still present', STORES.every(s => {
   const repo = { 'Amazon Now': 'Amazon-Now-Deals', 'Blinkit': 'Blinkit-Deals', 'Flipkart Minutes': 'Flipkart-Minute-Deals', 'BigBasket': 'BigBasket-Deals', 'Zepto': 'Zepto-Deals', 'Swiggy Instamart': 'Swiggy-Instamart-Deals', 'Myntra': 'Myntra-Deals', 'Croma': 'Croma-Deals', 'JioMart': 'JioMart-Deals' }[s];
-  return index.includes('github.com/stymrj/' + repo);
+  return index.includes('https://satyamraj.in/' + repo + '/');
 }));
 check('template: no unreplaced placeholders left in built compare.html', !/__COMPARE_ROWS__|__STORE_OPTIONS__/.test(compare) && !/__UNIVERSAL__|__CHIPS__|__STORES__/.test(index));
 
