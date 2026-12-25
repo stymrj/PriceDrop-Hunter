@@ -36,6 +36,8 @@ check('paste mode: rows persist in this browser only (localStorage)', /localStor
 check('live test: step-by-step section present', /Live test/i.test(compare) && /Check a real price/i.test(compare));
 check('live test: warns prices differ by pincode and to re-check before buying', /same pincode/i.test(compare) && /before buying/i.test(compare));
 
+check('hub: the all-stores bookmark also opens on instamart.in', /'instamart\.in':\['Swiggy-Instamart-Deals','IMS'\]/.test(fs.readFileSync(__dirname + '/universal-bookmark.txt', 'utf8')));
+
 // Hub links to the compare page.
 check('hub: index.html links to compare.html', /href="compare\.html"/.test(index));
 check('hub: all 9 repo links still present', STORES.every(s => {

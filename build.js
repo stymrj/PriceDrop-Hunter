@@ -10,7 +10,7 @@ const STORES = [
     desc: 'Sweeps dozens of keywords and collections for your delivery address.', points: ['45+ keywords and collections', 'Reads your location automatically'] },
   { name: 'Amazon Now', repo: 'Amazon-Now-Deals', open: 'https://www.amazon.in/tez/browse/home', host: 'amazon.in', tag: 'ANR', hd: '#232f3e', ac: '#ff9900', on: '#111', bot: true,
     desc: 'Scans Amazon Now categories and keyword searches, with rate-limit back-off.', points: ['34 keywords and 12 categories', 'Brand ID detected for you'] },
-  { name: 'Swiggy Instamart', repo: 'Swiggy-Instamart-Deals', open: 'https://www.swiggy.com/instamart', host: 'swiggy.com', tag: 'IMS', hd: '#bf4f05', ac: '#2b1d16', on: '#fff', bot: false,
+  { name: 'Swiggy Instamart', repo: 'Swiggy-Instamart-Deals', open: 'https://www.swiggy.com/instamart', host: 'swiggy.com', also: ['instamart.in'], tag: 'IMS', hd: '#bf4f05', ac: '#2b1d16', on: '#fff', bot: false,
     desc: 'Collects deals as you browse Instamart, with an auto-scroll helper.', points: ['Captures as you browse', 'Auto-scroll to load more'] },
   { name: 'BigBasket', repo: 'BigBasket-Deals', open: 'https://www.bigbasket.com/', host: 'bigbasket.com', tag: 'BBD', hd: '#4a7c14', ac: '#ffd23f', on: '#111', bot: true,
     desc: 'Scans BigBasket categories slowly and politely to avoid blocks.', points: ['9 categories', 'Gentle, steady scanning'] },
@@ -30,7 +30,7 @@ const CHECK = icon('<path d="M20 6 9 17l-5-5"/>'), NEXT = icon('<path d="M5 12h1
 const page = s => PAGES + s.repo + '/';
 
 // Universal bookmark: picks the store from the hostname and loads that tool's latest build.
-const map = STORES.map(s => `'${s.host}':['${s.repo}','${s.tag}']`).join(',');
+const map = STORES.flatMap(s => [s.host, ...(s.also || [])].map(h => `'${h}':['${s.repo}','${s.tag}']`)).join(',');
 const universalJs = `(function(){var m={${map}},h=location.hostname,k=Object.keys(m).filter(function(d){return h===d||h.slice(-d.length-1)==='.'+d})[0];if(!k){alert('Open a supported store (Flipkart Minutes, Blinkit, Amazon Now, Instamart, BigBasket, Zepto, JioMart, Myntra or Croma), then use PriceDrop Hunter again.');return}var bl={'bigbasket.com':['BigBasket','BigBasket-Deals'],'croma.com':['Croma','Croma-Deals']}[k];if(bl){alert(bl[0]+' blocks tools loaded from other sites. Use the '+bl[0]+' bookmark or userscript from satyamraj.in/'+bl[1]+' instead.');return}fetch('${PAGES}'+m[k][0]+'/dist/deals.js?'+Date.now()).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(function(t){(0,eval)(t)}).catch(function(e){alert('PriceDrop Hunter could not load: '+e.message)})})()`;
 const universal = 'javascript:' + universalJs.replace(/%/g, '%25').replace(/#/g, '%23');
 
